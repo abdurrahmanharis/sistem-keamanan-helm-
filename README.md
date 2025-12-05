@@ -1,86 +1,42 @@
-# 🏍️ SISTEM KEAMANAN HELM MOTOR CERDAS BERBASIS FUSI SENSOR DAN KENDALI PUSH BUTTON
+#  Perancangan dan Implementasi Sistem Keamanan Helm Sepeda Motor Berbasis Sensor Getaran dan Sensor Ultrasonik dengan Mekanisme Kendali Push Button
 
-## Perancangan dan Implementasi Sistem Keamanan Helm Sepeda Motor Berbasis Sensor Getaran dan Sensor Ultrasonik dengan Mekanisme Kendali Push Button
+## Latar Belakang
+Helm merupakan salah satu perlengkapan keselamatan yang sangat penting bagi pengendara sepeda motor. Selain berfungsi sebagai pelindung kepala dari risiko cedera akibat kecelakaan, helm juga memiliki nilai ekonomis yang cukup tinggi, terutama helm dengan merek ternama dan berkualitas premium. Harga helm yang relatif mahal menjadikannya sebagai salah satu barang yang berpotensi tinggi untuk menjadi sasaran pencurian, khususnya di area parkir umum seperti kampus, pusat perbelanjaan, perkantoran, dan fasilitas umum lainnya.
 
-**Dibuat oleh:** Muhammad Abdurrahman Haris (2306030025)
+Maraknya kasus kehilangan helm akibat pencurian menunjukkan bahwa sistem pengamanan helm yang selama ini digunakan masih tergolong lemah. Pada umumnya, pengendara hanya menggantungkan helm pada stang motor atau meletakkannya di atas spion tanpa pengamanan tambahan yang memadai. Kondisi ini sangat memudahkan pelaku kejahatan untuk mengambil helm tanpa kesulitan berarti, terlebih apabila helm tersebut memiliki merek yang mahal dan bergengsi.
 
----
+Berdasarkan permasalahan tersebut, diperlukan sebuah solusi berupa alat pengaman tambahan yang mampu meningkatkan tingkat keamanan helm secara efektif. Oleh karena itu, dirancanglah sebuah alat pencegah pencurian helm berbasis sensor getaran dan sensor ultrasonik yang mampu mendeteksi adanya getaran akibat upaya pengambilan serta mendeteksi keberadaan objek yang mendekat di sekitar helm. Alat ini dilengkapi dengan sistem alarm sebagai peringatan dini serta mekanisme pengaktifan dan penonaktifan menggunakan push button agar dapat digunakan dengan mudah oleh pengguna.
 
-## 💡 Konsep Proyek
 
-Proyek ini bertujuan untuk menciptakan solusi keamanan tambahan yang efektif terhadap pencurian helm sepeda motor. Sistem ini menggunakan **fusi dua sensor** untuk meningkatkan akurasi deteksi ancaman dan dilengkapi dengan mekanisme kendali *single-click* (mengaktifkan) dan *double-click* (menonaktifkan) yang efisien menggunakan satu tombol.
+## Rumusan Masalah
+Berdasarkan latar belakang tersebut, rumusan masalah yang diangkat dalam proyek ini adalah sebagai berikut:
 
-### Mekanisme Alarm (Buzzer Activation)
+1. Bagaimana prinsip kerja alat keamanan helm berbasis sensor getaran dan sensor ultrasonik dalam mendeteksi adanya indikasi upaya pencurian?
 
-Alarm akan diaktifkan jika salah satu dari dua kondisi berikut terpenuhi **ketika sistem dalam mode *Armed***:
+2. Bagaimana merancang mekanisme kontrol berbasis push button tunggal yang mampu membedakan antara penekanan satu kali (single-click) untuk mengaktifkan sistem dan penekanan dua kali (double-click) dalam rentang waktu 300 ms untuk menonaktifkan sistem?
 
-1.  **Analisis Getaran Adaptif:** Sensor getaran mendeteksi guncangan secara terus-menerus selama **5 detik** (menghindari alarm palsu).
-2.  **Deteksi Proximity:** Sensor Ultrasonik mendeteksi objek mendekat dalam radius **100 cm**.
+## Tujuan
 
-### Mekanisme Kendali Push Button
+Berdasarkan rumusan masalah yang telah ditetapkan, maka tujuan dari perancangan alat pencegah pencurian helm ini adalah sebagai berikut:
 
-| Aksi Tombol | Interval Waktu | Status Sistem | Deskripsi |
-| :--- | :--- | :--- | :--- |
-| **1 Kali Tekan (Single-Click)** | N/A | **ARMED (Aktif)** | Sistem mulai memonitor kedua sensor. |
-| **2 Kali Tekan (Double-Click)** | Dalam rentang **300 ms** | **DISARMED (Nonaktif)** | Sistem menghentikan monitoring dan mematikan alarm (jika sedang berbunyi). |
+1. Untuk mengetahui dan menjelaskan prinsip kerja alat pencegah pencurian helm berbasis sensor getaran dan sensor ultrasonik dalam mendeteksi adanya indikasi upaya pencurian.
 
----
+2. Untuk merancang dan mengimplementasikan mekanisme kontrol berbasis push button tunggal yang mampu membedakan penekanan satu kali (single-click) sebagai perintah untuk mengaktifkan sistem dan penekanan dua kali (double-click) dalam rentang waktu 300 ms sebagai perintah untuk menonaktifkan sistem.
 
-## 🛠️ Alat dan Bahan (Hardware Components)
 
-| No. | Komponen | Deskripsi |
-| :--- | :--- | :--- |
-| 1. | **Arduino Uno** | Mikrokontroler utama sebagai pusat pemrosesan logika. |
-| 2. | **Vibration Sensor (SW-420)** | Sensor getaran dengan output digital. |
-| 3. | **Sensor Ultrasonik (HC-SR04)** | Untuk pengukuran jarak objek (Proximity). |
-| 4. | **Buzzer Aktif** | Output alarm suara. |
-| 5. | **Push Button** | Input untuk mengendalikan status *Arm* / *Disarm*. |
-| 6. | **LED Indikator** (Merah & Hijau) | Menunjukkan status sistem (misalnya: Hijau = Armed, Merah = Disarmed). *(Disarankan untuk visualisasi)* |
-| 7. | **Laptop** | Digunakan untuk pemrograman dan *debugging* Arduino IDE. |
-| 8. | **Kabel Input** | Kabel Jumper (Male-Female/Male-Male) dan Kabel USB. |
+## Cara Kerja
+Alat keamanan helm ini bekerja dengan memanfaatkan dua jenis sensor, yaitu sensor getaran (vibration sensor) dan sensor ultrasonik sebagai pendeteksi adanya indikasi upaya pencurian. Sensor getaran berfungsi mendeteksi adanya gerakan atau guncangan pada helm, di mana apabila getaran terdeteksi secara terus-menerus selama 5 detik, maka sistem akan memberikan peringatan berupa bunyi alarm melalui buzzer. Sementara itu, sensor ultrasonik berfungsi mendeteksi keberadaan objek yang mendekat di sekitar helm dalam radius 100 cm, dan apabila jarak tersebut terpenuhi, buzzer juga akan aktif sebagai tanda peringatan. Pengoperasian sistem dilakukan menggunakan sebuah push button, di mana satu kali penekanan (single-click) digunakan untuk mengaktifkan sistem keamanan (armed), sedangkan dua kali penekanan (double-click) dalam rentang waktu 300 ms digunakan untuk menonaktifkan sistem (disarmed), sehingga alat dapat dioperasikan dengan mudah dan efisien oleh pengguna.
 
----
-
-## 🔌 Diagram Pengkabelan (Wiring Diagram Concept)
-
-| Komponen | Pin Arduino Uno | Keterangan |
-| :--- | :--- | :--- |
-| **Vibration Sensor** (Output Digital) | D2 | Input deteksi getaran. |
-| **Ultrasonic HC-SR04 - Trig** | D9 | Pin pemicu sinyal Ultrasonik. |
-| **Ultrasonic HC-SR04 - Echo** | D10 | Pin penerima sinyal Ultrasonik. |
-| **Buzzer Aktif** | D11 | Output alarm (HIGH = Bunyi). |
-| **Push Button** | D3 | Input kendali sistem (dengan *Pull-up* internal). |
-| **LED Hijau (Armed)** | D5 | Indikator sistem aktif. |
-| **LED Merah (Disarmed)** | D6 | Indikator sistem nonaktif. |
-
----
-
-## 💻 Struktur Kode (Arduino Sketch)
-
-Kode ini harus mencakup implementasi logika waktu (*millis()*) untuk mendeteksi getaran 5 detik berkelanjutan dan logika *debounce* serta waktu untuk membedakan *single-click* dan *double-click*.
-
-*(Catatan: Bagian ini akan diisi dengan kode sumber lengkap. Karena kompleksitas logika Double-Click dan 5-detik getaran, disarankan menggunakan *library* tambahan untuk *Push Button* atau mengimplementasikan *state machine* yang cermat.)*
-
-### Variabel Utama
-
-```cpp
-// Batasan Waktu & Jarak
-const long GETARAN_THRESHOLD = 5000; // 5 detik
-const int JARAK_MAX = 100; // 100 cm
-const int DOUBLE_CLICK_TIME = 300; // 300 ms
-
-// Pin Sensor
-const int VIB_PIN = 2;
-const int TRIG_PIN = 9;
-const int ECHO_PIN = 10;
-const int BUTTON_PIN = 3;
-const int BUZZER_PIN = 11;
-// Pin LED
-const int LED_ARMED = 5;
-const int LED_DISARMED = 6;
-
-// Variabel Status
-bool isArmed = false; // Status awal: Nonaktif/Disarmed
-unsigned long startTimeVibration = 0; // Pencatat waktu getaran
-int clickCount = 0; // Hitungan klik tombol
-unsigned long lastClickTime = 0; // Waktu klik terakhir
+##  Alat dan Bahan
+Pada proyek ini, alat dan bahan yang digunakan adalah sebagai berikut:
+1. **Mikrokontroler**: Arduino Uno
+2. **Sensor Getaran**: Mendeteksi guncangan atau getaran pada helm/motor.
+3. **Sensor Ultrasonik**: Mengukur jarak objek asing di sekitar helm (radius deteksi 100 cm).
+4. **Buzzer**: Sebagai indikator suara untuk memberikan peringatan audio dengan pola tertentu.
+5. **Push Button**: Tombol fisik untuk mengaktifkan (single-click) dan menonaktifkan (double-click) sistem.
+6. **Kabel jumper dan breadboard**: Untuk menyusun rangkaian prototipe.
+7. **Sumber daya**: Daya dari port USB laptop/PC atau adaptor 5V untuk Arduino.
+8. **Laptop**: Untuk memprogram Arduino menggunakan Arduino IDE dan memonitor keluaran melalui Serial monitor
+   
+> **Catatan:**  
+>Jumlah komponen dapat bertambah sesuai perkembangan proyek. Saat ini, sistem masih dalam tahap pengembangan awal dan bersifat konvensional.
